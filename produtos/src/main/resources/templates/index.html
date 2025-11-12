@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Principal</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+    <div class="container">
+    <h1>Bem-vindo ao Sistema de Compras</h1>
+    <p>Selecione uma opção abaixo:</p>
+    
+    <nav>
+            <ul>
+                <li><a th:href="@{/produto}">Gerenciar Produtos</a></li>
+                <li><a th:href="@{/categoria}">Gerenciar Categorias</a></li>
+            </ul>
+        </nav>
+
+
+    <!-- Seção de totais -->
+    <div class="totais-container">
+        <div class="totais-item">
+            <h3>Total de Produtos</h3>
+            <p th:text="${totalProdutos}">0</p>
+        </div>
+        <div class="totais-item">
+            <h3>Total de Categorias</h3>
+            <p th:text="${totalCategorias}">0</p>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

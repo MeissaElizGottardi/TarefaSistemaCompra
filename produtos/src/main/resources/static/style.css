@@ -1,0 +1,236 @@
+/* ==============================
+   ESTILO DARK - SISTEMA DE COMPRAS
+   ============================== */
+
+:root {
+    --bg-color: #121212;
+    --bg-secondary: #1e1e1e;
+    --text-color: #e5e5e5;
+    --text-muted: #aaaaaa;
+    --accent: #00bcd4;
+    --accent-hover: #00e0ff;
+    --danger: #ff4b4b;
+    --danger-hover: #ff6666;
+    --success: #4caf50;
+    --success-hover: #66bb6a;
+    --border-color: #2c2c2c;
+    --radius: 10px;
+    --transition: 0.3s ease;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ==============================
+   GERAL
+   ============================== */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    padding: 30px;
+}
+
+/* ==============================
+   TÍTULOS
+   ============================== */
+h1, h2 {
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* ==============================
+   FORMULÁRIOS
+   ============================== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input, select {
+    padding: 10px;
+    background: #2a2a2a;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 5px var(--accent);
+}
+
+/* ==============================
+   BOTÕES
+   ============================== */
+button, a.button {
+    background-color: var(--accent);
+    color: #000;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover, a.button:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Botões de ação */
+form[method="post"] button {
+    background-color: var(--success);
+}
+form[method="post"] button:hover {
+    background-color: var(--success-hover);
+}
+
+form[action*="excluir"] button {
+    background-color: var(--danger);
+}
+form[action*="excluir"] button:hover {
+    background-color: var(--danger-hover);
+}
+
+/* ==============================
+   TABELA
+   ============================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1a1a1a;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: #222;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #2a2a2a;
+}
+
+/* ==============================
+   LINKS
+   ============================== */
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+
+/* ===========================
+   BOTÃO VOLTAR
+=========================== */
+.botao-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #444;
+    color: #f0f0f0;
+    padding: 10px 16px;
+}
+
+.botao-voltar:hover {
+    background-color: #00bcd4;
+    color: #121212;
+}
+
+/* ==============================
+   SEÇÃO DE TOTAIS
+   ============================== */
+.totais-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 25px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.totais-item {
+    background: #1b1b1b;
+    border-radius: var(--radius);
+    padding: 15px 25px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    transition: var(--transition);
+}
+
+.totais-item:hover {
+    background: #222;
+    transform: translateY(-3px);
+}
+
+.totais-item h3 {
+    color: var(--accent);
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.totais-item p {
+    color: var(--text-muted);
+    margin: 5px 0 0;
+    font-size: 15px;
+}
+
+/* ==============================
+   RESPONSIVO
+   ============================== */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    tr {
+        margin-bottom: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        padding: 10px;
+    }
+    th {
+        display: none;
+    }
+    td {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+    }
+}

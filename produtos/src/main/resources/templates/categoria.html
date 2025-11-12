@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Compras - Categorias</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Categorias</h1>
+
+        <!-- Modo de listagem -->
+        <div th:if="${!modoEdicao}">
+            <h2>Adicionar nova Categoria</h2>
+            <form th:action="@{/adicionarCategoria}" th:object="${novaCategoria}" method="post">
+                <input type="text" th:field="*{nome}" placeholder="Nome da Categoria" required />
+
+                <button type="submit">Salvar</button>
+            </form>
+
+                <a href="/" class="botao-voltar">← Voltar à Página Principal</a>
+
+            <h2>Categorias Existentes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="categoria : ${categorias}">
+                        <td th:text="${categoria.id}"></td>
+                        <td th:text="${categoria.nome}"></td>
+                        <td>
+                            <!-- Botão Editar -->
+                            <form th:action="@{/editarCategoria/{id}(id=${categoria.id})}" method="get" style="display:inline;">
+                                <button type="submit" class="btn-editar">Editar</button>
+                            </form>
+
+                            <!-- Botão Excluir -->
+                            <form th:action="@{/excluirCategoria/{id}(id=${categoria.id})}" method="post" style="display:inline;">
+                                <button type="submit" class="btn-excluir">Excluir</button>
+                            </form>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modo de edição -->
+        <div th:if="${modoEdicao}">
+            <h2>Editar Categoria</h2>
+            <form th:action="@{/salvarEdicaoCategoria/{id}(id=${categoria.id})}" th:object="${categoria}" method="post">
+                <input type="text" th:field="*{nome}" placeholder="Nome da Categoria" required />
+                <button type="submit">Salvar</button>
+                <a href="/categoria" class="btn-voltar">Cancelar</a>
+            </form>
+            
+            <a href="/" class="botao-voltar">← Voltar à Página Principal</a>
+
+        </div>
+    </div>
+</body>
+</html>
